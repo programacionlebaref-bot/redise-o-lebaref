@@ -1861,9 +1861,9 @@ body::after {
   min-width: 0;
   box-sizing: border-box;
 }
-
+/*eSTA PARTE DE ES EL FONDO DE LA BARRA IZQUIERDA DE EL CALENDARIO*/
 .cal-modal-backdrop .cal-sidebar {
-  background: linear-gradient(180deg, #07172b 0%, #0f294a 100%);
+  background: linear-gradient(180deg, #234e83 0%, #0f294a 100%);
   color: #ffffff;
   padding: 32px 26px;
   display: flex;
@@ -2338,7 +2338,7 @@ body::after {
   animation: lebarefFloatCard 3.2s ease-in-out infinite;
   will-change: transform;
 }
-/*PARTE DE LAS IMAGNES DE LOGO DE CALNEDARIO, FORMULARIO Y LA BARRA HORIZONTAL DE ABAJO D*/
+/*PARTE DE LAS IMAGNES DE LOGO DE  FORMULARIO Y LA BARRA HORIZONTAL DE ABAJO */
 .lebaref-badge-float {
   display: inline-flex;
   align-items: center;
