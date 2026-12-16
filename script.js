@@ -714,7 +714,7 @@ document.addEventListener("DOMContentLoaded", () => {
              <img src="${rutaImagen}" alt="${data.altImagen || data.titulo}" class="detalle-img">
            </div>`
         : "";
-
+      /*PARTE DE LOS ICONOS Y DE LAS ESPECIALIDADES*/ 
         const listaHighlights = Array.isArray(data?.highlights)
         ? data.highlights
         : Array.isArray(data?.items)
@@ -951,7 +951,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let mesActual = 11;
   let diaSeleccionado = 18;
   let horaSeleccionada = '10:00 hrs';
-  let archivosSeleccionados = [];
 
   function formatearMesAnio(anio, mes) {
     return `${meses[mes]} De ${anio}`;
@@ -1035,7 +1034,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function obtenerArchivosFinales() {
-    if (archivosSeleccionados.length) return archivosSeleccionados;
+    if (typeof window.getArchivosVisitaTecnica === 'function') {
+      return window.getArchivosVisitaTecnica();
+    }
     return Array.from(inputArchivos?.files || []);
   }
 
@@ -1043,7 +1044,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!nombreArchivos) return;
     const files = obtenerArchivosFinales();
     nombreArchivos.textContent = files.length
-      ? files.map((f) => f.name).join(', ')
+      ? `${files.length} imagen(es) seleccionada(s)`
       : 'JPG, PNG o WEBP · Máx. 10 MB';
   }
 
@@ -1111,6 +1112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cerrarConfirmacion = () => {
       overlay.remove();
       document.body.style.overflow = '';
+      window.limpiarArchivosVisitaTecnica?.();
     };
 
     document.getElementById('btnCerrarConfirmacionCita')?.addEventListener('click', cerrarConfirmacion);
@@ -1160,12 +1162,9 @@ document.addEventListener("DOMContentLoaded", () => {
     cerrarModal();
     mostrarConfirmacionCita(fechaTexto, horaSeleccionada);
   });
-
-  
 })();
 
 /*FUNCIONAMIENTO DE LA PARTE DE PODER SUBIR IMAGENES Y PODER VER LAS IMAGENES QUE SE SUBEN*/
-  
 (() => {
   const form = document.getElementById('formVisitaTecnica');
   const inputArchivos = document.getElementById('archivoImagenes');
@@ -1229,6 +1228,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  window.getArchivosVisitaTecnica = () => archivosSeleccionados.slice();
+
+  window.limpiarArchivosVisitaTecnica = () => {
+    archivosSeleccionados = [];
+    actualizarTextoArchivos();
+    renderPreview();
+    mostrarMensaje('');
+  };
+
   inputArchivos?.addEventListener('change', () => {
     const nuevos = Array.from(inputArchivos.files || []);
     if (!nuevos.length) return;
@@ -1272,10 +1280,8 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarMensaje(avisos.join(' · '));
   });
 
-  // Ejemplo de cómo adjuntar las imágenes al enviar el formulario con FormData
   form?.addEventListener('submit', (e) => {
     const formData = new FormData(form);
-    // Elimina si quedó algo residual en el input y agrega el arreglo real
     formData.delete('archivoImagenes');
     archivosSeleccionados.forEach((file) => {
       formData.append('imagenes[]', file, file.name);
