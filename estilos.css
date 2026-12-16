@@ -2324,31 +2324,21 @@ body::after {
   }
 }
 
-.lebaref-badge-float {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.96);
-  padding: 14px 22px;
-  border-radius: 24px;
-  box-shadow: 0 12px 28px rgba(7, 23, 43, 0.35);
-  margin-bottom: 1.5rem;
-  max-width: 100%;
-  box-sizing: border-box;
-  animation: lebarefFloatCard 3.2s ease-in-out infinite;
-  will-change: transform;
-}
+
 /*PARTE DE LAS IMAGNES DE LOGO DE  FORMULARIO Y LA BARRA HORIZONTAL DE ABAJO */
 .lebaref-badge-float {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   background: transparent;
-  padding: clamp(2px, 0.8vw, 10px);
+  padding: clamp(4px, 1vw, 12px);
   border-radius: 0;
   box-shadow: none;
-  margin-bottom: clamp(0.6rem, 1.8vw, 1.5rem);
+  margin-bottom: clamp(0.75rem, 2vw, 1.75rem);
   box-sizing: border-box;
   animation: lebarefFloatCard 3.2s ease-in-out infinite;
   will-change: transform;
@@ -2358,8 +2348,8 @@ body::after {
   display: block;
   width: auto;
   height: auto;
-  max-width: 118px;
-  max-height: clamp(82px, 14vh, 165px);
+  max-width: clamp(190px, 28vw, 350px);
+  max-height: clamp(115px, 20vh, 210px);
   margin: 0 auto;
   object-fit: contain;
   box-sizing: border-box;
@@ -2369,27 +2359,32 @@ body::after {
     drop-shadow(0 0 14px rgba(125, 211, 252, 0.55));
 }
 
-
-
+/* Teléfonos */
+@media (max-width: 600px) {
+  .lebaref-logo-card-img {
+    max-width: min(215px, 78vw);
+    max-height: 120px;
+  }
+}
 
 /* Tablets / pantallas intermedias */
 @media (min-width: 601px) and (max-width: 1024px) {
   .lebaref-badge-float {
-    margin-bottom: 1rem;
+    margin-bottom: 1.15rem;
     padding: 6px;
   }
 
   .lebaref-logo-card-img {
-    max-width: min(230px, 34vw);
-    max-height: 125px;
+    max-width: min(280px, 42vw);
+    max-height: 160px;
   }
 }
 
 /* Pantallas grandes / monitores anchos */
 @media (min-width: 1281px) {
   .lebaref-logo-card-img {
-    max-width: 320px;
-    max-height: 170px;
+    max-width: 380px;
+    max-height: 220px;
   }
 }
 
