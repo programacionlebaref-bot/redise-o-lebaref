@@ -1325,11 +1325,13 @@ body::after {
   flex-direction: column;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid rgba(96, 165, 250, 0.25);
+  border-top: 1px solid rgba(147, 197, 253, 0.35);
 }
 
 .visita-wa-link,
-.visita-mail-link {
+.visita-mail-link,
+.visita-tel-link,
+.visita-location-item {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1337,38 +1339,67 @@ body::after {
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.45;
+  padding: 6px 0;
+  min-width: 0;
   transition: color 0.25s ease;
 }
 
 .visita-wa-link:hover,
-.visita-mail-link:hover {
+.visita-mail-link:hover,
+.visita-tel-link:hover {
   color: #60a5fa;
 }
 
+.visita-mail-link > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.visita-wa-badge,
+.visita-tel-badge,
+.visita-location-badge,
 .visita-mail-badge {
   width: 34px;
   height: 34px;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid rgba(96, 165, 250, 0.6);
   display: grid;
   place-items: center;
-  color: #93c5fd;
+}
+
+.visita-wa-badge {
+  overflow: hidden;
+}
+
+.visita-tel-badge,
+.visita-location-badge,
+.visita-mail-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: none;
+}
+
+.visita-location-badge {
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.5);
 }
 
 .visita-arrow {
   margin-left: auto;
+  flex-shrink: 0;
   color: #60a5fa;
 }
 
-.visita-wa-badge {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+.visita-location-item {
+  align-items: flex-start;
+}
+
+.visita-location-text {
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 500;
 }
 /* FORMULARIO DERECHO (FONDO LIMPIO BLANCO, SIN CUADROS) */
 .visita-main {
