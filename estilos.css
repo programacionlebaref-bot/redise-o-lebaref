@@ -1371,7 +1371,7 @@ body::after {
   background: #ffffff;
   padding: 46px 48px;
 }
-/*las letras de (ponemos fecha a tu solución)*/
+/*La Tipografía de (PONEMOS FECHA A TU SOLUCIÓN) calendario*/
 .visita-heading {
   display: block !important;
   font-size: 2.5rem !important;
@@ -1858,7 +1858,7 @@ font-style: italic !important;
   min-width: 0;
   box-sizing: border-box;
 }
-/*eSTA PARTE DE ES EL FONDO DE LA BARRA IZQUIERDA DE EL CALENDARIO*/
+/*ESTA PARTE DE ES EL FONDO DE LA BARRA IZQUIERDA DE EL CALENDARIO*/
 .cal-modal-backdrop .cal-sidebar {
   background: linear-gradient(180deg, #234e83 0%, #0f294a 100%);
   color: #ffffff;
