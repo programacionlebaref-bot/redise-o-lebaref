@@ -438,8 +438,6 @@
 }
 
 
- 
-
 
 /* Activación al pasar cursor (:hover) o tocar con el dedo (.is-active) */
 #portafolio .cumplimientos-body:hover,
@@ -2326,7 +2324,7 @@ font-style: italic !important;
 }
 
 
-/*PARTE DE LAS IMAGNES DE LOGO DE  FORMULARIO Y LA BARRA HORIZONTAL DE ABAJO */
+/*LAS IMAGENES DE LOGO DE FORMULARIO Y LA PARRTE HORIZONTAL DE LA BARRA DE ABVJO */
 .lebaref-badge-float {
   display: flex;
   align-items: center;

@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* PARTE ORIGINAL DE ESPECIALIDADES */
+  /* LOAS 06 DE LAS ESPECILIDADES  */
 
   if (!grid || !detallePanel || !cards.length) return;
 
@@ -640,6 +640,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   };
 
+  /*Para el funcionamiento de el boton de catalago*/ 
+
   function construirCatalogoHtml(data) {
     if (data.catalogo && Array.isArray(data.catalogo.items) && data.catalogo.items.length) {
       const encabezado = `
@@ -918,7 +920,7 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarVisibilidadPortafolio();
 });
 
-/* ACTUALIZACION DEL CALENDARIO*/
+/* CALENDARIO*/
 (() => {
   const modal = document.getElementById('modalCalendarioVisita');
   const btnAbrirCalendario = document.getElementById('btnAbrirCalendario');
